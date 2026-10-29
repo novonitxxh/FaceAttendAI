@@ -1,0 +1,27 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+
+# VS Code settings
+.vscode/
+
+# Personal biometric data
+storage/student_faces/
+storage/face_embeddings.json
+
+# Private attendance records
+storage/attendance/*.csv
+
+# Keep the attendance folder in Git
+!storage/attendance/.gitkeep
+
+# Logs
+*.log
