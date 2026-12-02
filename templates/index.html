@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceAttend AI | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>FaceAttend <span>AI</span></h2>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="#" class="active">▦ Dashboard</a>
+    <a href="/register">♙ Students</a>
+    <a href="#recognition">◉ Face Recognition</a>
+    <a href="#attendance">▤ Attendance</a>
+
+    <div class="sidebar-bottom">
+        <p>AI Powered Attendance</p>
+        <small>Smart • Secure • Automated</small>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to your intelligent attendance system.</p>
+        </div>
+
+        <div class="status">
+            <span class="dot"></span> System Online
+        </div>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <p>SMART ATTENDANCE MANAGEMENT</p>
+            <h2>Welcome to FaceAttend AI</h2>
+            <p>Automating attendance through intelligent facial recognition.</p>
+        </div>
+        <div class="welcome-icon">◉</div>
+    </section>
+
+    <section class="stats">
+
+        <div class="card">
+            <p>Total Students</p>
+            <h2 id="totalStudents">01</h2>
+            <small>Registered students</small>
+        </div>
+
+        <div class="card">
+            <p>Present Today</p>
+            <h2 id="presentToday">00</h2>
+            <small>Attendance recorded</small>
+        </div>
+
+        <div class="card">
+            <p>Recognition System</p>
+            <h2 class="online">Active</h2>
+            <small>Face recognition module</small>
+        </div>
+
+    </section>
+
+    <section class="content-grid">
+
+        <div class="panel" id="recognition">
+            <h3>Live Face Recognition</h3>
+            <p>Start the recognition system to identify registered students.</p>
+
+           
+<div class="camera-placeholder" id="cameraBox">
+
+    <div id="cameraMessage">
+        <div class="camera-icon">◉</div>
+        <p>Camera preview will appear here</p>
+        <small>Waiting for camera connection...</small>
+    </div>
+
+    <img
+        id="cameraFeed"
+        src=""
+        alt="Live Face Recognition"
+        style="display:none; width:100%; height:100%; object-fit:contain;"
+    >
+
+</div>
+
+<button id="startBtn">Start Recognition</button>
+<button id="stopBtn" style="display:none; background:#dc3545;">
+    Stop Recognition
+</button>
+
+        </div>
+
+        <div class="panel" id="students">
+            <h3>Student Management</h3>
+            <p>Manage registered student information.</p>
+
+            <div class="student-info">
+                <div class="avatar">NS</div>
+                <div>
+                    <h4>Novonita</h4>
+                    <small>Student ID: STU001</small>
+                </div>
+                <span class="registered">Registered</span>
+            </div>
+
+            <button class="secondary-btn"
+        onclick="window.location.href='/register'">
+    Add New Student
+</button>
+        </div>
+
+    </section>
+
+    <section class="panel attendance-panel" id="attendance">
+        <h3>Recent Attendance</h3>
+        <p>Latest attendance records.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="attendanceTable">
+                <tr>
+                    <td colspan="5">Loading attendance records...</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        FaceAttend AI © 2026 | Intelligent Attendance Management System
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

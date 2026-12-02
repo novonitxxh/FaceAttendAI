@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Student | FaceAttend AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .registration-container {
+            max-width: 850px;
+            margin: 30px auto;
+        }
+
+        .registration-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
+        }
+
+        .registration-card input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0 20px;
+            border: 1px solid #dce2ec;
+            border-radius: 8px;
+        }
+
+        .registration-card label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        #camera {
+            width: 100%;
+            max-height: 350px;
+            background: #111c35;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .capture-status {
+            margin: 15px 0;
+            color: #287bd4;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #287bd4;
+            text-decoration: none;
+        }
+
+        button {
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-content" style="margin-left:0">
+
+    <a href="/" class="back-link">← Back to Dashboard</a>
+
+    <div class="registration-container">
+
+        <div class="registration-card">
+
+            <h2>Register New Student</h2>
+            <p>Enter student details and capture facial images.</p>
+
+            <form id="registrationForm">
+
+                <label>Student ID</label>
+                <input
+                    type="text"
+                    id="studentId"
+                    placeholder="Example: STU002"
+                    required
+                >
+
+                <label>Student Name</label>
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter full name"
+                    required
+                >
+
+                <label>
+                    <input type="checkbox" id="consent" required
+                           style="width:auto; margin:0 8px 0 0;">
+                    I confirm that the student has consented to facial data collection.
+                </label>
+
+                <h3 style="margin-top:25px;">Face Capture</h3>
+
+                <video id="camera" autoplay playsinline></video>
+
+                <div>
+                    <button type="button" id="startCamera">
+                        Start Camera
+                    </button>
+
+                    <button type="button" id="captureBtn">
+                        Capture Face
+                    </button>
+                </div>
+
+                <p class="capture-status" id="captureStatus">
+                    Captured images: 0 / 5
+                </p>
+
+                <button type="submit" id="registerBtn">
+                    Register Student
+                </button>
+
+            </form>
+
+            <canvas id="canvas" style="display:none"></canvas>
+
+            <p id="message"></p>
+
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+
+</body>
+</html>
